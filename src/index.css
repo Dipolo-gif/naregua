@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0b0a09;
+  --color-ink-2: #121110;
+  --color-surface: #171512;
+  --color-surface-2: #1f1c18;
+  --color-line: #2c2823;
+  --color-line-soft: #221f1b;
+  --color-cream: #f5f1e9;
+  --color-muted: #9c9489;
+  --color-faint: #6b645b;
+  --color-brass: #e0a33e;
+  --color-brass-deep: #a8762a;
+  --color-mint: #4fbf8b;
+  --color-teal: #5ec8c0;
+  --color-violet: #b58be8;
+  --color-rust: #e0685b;
+
+  --font-display: "Archivo", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --radius-card: 14px;
+  --radius-pill: 999px;
+
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  * { -webkit-tap-highlight-color: transparent; }
+
+  html {
+    background: var(--color-ink);
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv05" 1, "ss03" 1;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+
+  ::selection { background: var(--color-brass); color: #12100d; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  input, select, textarea, button { font: inherit; color: inherit; }
+
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--color-ink); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-line);
+    border-radius: 99px;
+    border: 3px solid var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb:hover { background: #3b3630; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* A régua: marca gráfica da marca, usada como divisor e como eixo do tempo */
+@utility ruler-x {
+  background-image: repeating-linear-gradient(
+    to right,
+    var(--color-line) 0 1px,
+    transparent 1px 100%
+  );
+  background-size: 12px 100%;
+}
+
+@utility grain {
+  position: relative;
+}
+@utility grain-after {
+  content: "";
+}
+
+@keyframes nr-rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes nr-shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+@keyframes nr-pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgb(224 163 62 / 0.45); }
+  70% { box-shadow: 0 0 0 10px rgb(224 163 62 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(224 163 62 / 0); }
+}
+
+@utility rise {
+  animation: nr-rise 0.5s var(--ease-out-quint) both;
+}
+@utility pulse-ring {
+  animation: nr-pulse-ring 2.4s ease-out infinite;
+}
+@utility shimmer {
+  background: linear-gradient(90deg, var(--color-surface) 25%, var(--color-surface-2) 37%, var(--color-surface) 63%);
+  background-size: 200% 100%;
+  animation: nr-shimmer 1.4s linear infinite;
+}
